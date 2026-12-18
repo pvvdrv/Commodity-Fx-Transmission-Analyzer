@@ -234,3 +234,42 @@ def describe_findings(year, shares, returns_table, dollars):
          f"to {protected['Worst 1 in 20']:.1f}%, but cost about {cost:.1f}% a year in average return."),
     ]
     return "<ul>" + "".join(f"<li><strong>{title}</strong> {text}</li>" for title, text in findings) + "</ul>"
+
+
+# Build the page
+def build_page(levels):
+    changes = get_changes(levels)
+    results = fit_model(changes)
+    paths = follow_shocks(results)
+    year = after_a_year(paths)
+    shares = yield_breakdown(results)
+    returns = monthly_returns(levels).loc[changes.index[0]:]
+    returns_table = worst_months(returns)
+    latest = levels["SA yield"].iloc[-1]
+    dollars = shocks_in_dollars(paths, latest)
+    sizes = shock_sizes(results)
+
+    return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
+        month=long_month(levels.index[-1]),
+        first_month=long_month(changes.index[0]),
+        prices_chart=chart_html(make_prices_chart(levels, changes), "prices", first=True),
+        markets_chart=chart_html(make_markets_chart(levels.loc[changes.index[0]:]), "markets"),
+        shock_chart=chart_html(make_shock_chart(paths), "shocks"),
+        shock_sizes=", ".join(f"{SHOCK_SIZES[name]} {size:.1f}{SHOCK_UNITS[name]}"
+                              for name, size in sizes.items()),
+        breakdown_chart=chart_html(make_breakdown_chart(shares), "breakdown"),
+        rolling_chart=chart_html(make_rolling_chart(changes), "rolling"),
+        growth_chart=chart_html(make_growth_chart(returns), "growth"),
+        returns_table=make_returns_table(returns_table),
+        shock_table=make_shock_table(dollars),
+        latest_yield=f"{latest:.2f}%",
+        findings=describe_findings(year, shares, returns_table, dollars),
+    )
+
+
+# Save the page
+if __name__ == "__main__":
+    page = build_page(get_levels())
+    PAGE.parent.mkdir(exist_ok=True)
+    PAGE.write_text(page, encoding="utf-8")
+    print(f"Saved {PAGE}")
