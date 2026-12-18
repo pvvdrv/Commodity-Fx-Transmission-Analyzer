@@ -77,24 +77,32 @@ def find_world_bank_link():
 def get_world_bank():
     response = requests.get(find_world_bank_link(), timeout=120)
     response.raise_for_status()
-    sheet = pd.read_excel(BytesIO(response.content), sheet_name="Monthly Prices", header=None)
+    return read_world_bank(BytesIO(response.content))
+
+
+# Read World Bank file
+def read_world_bank(file):
+    sheet = pd.read_excel(file, sheet_name="Monthly Prices", header=None)
+
+    # Blank cells to text
+    sheet = sheet.astype(object).where(sheet.notna(), "")
+    text = sheet.map(lambda cell: str(cell).replace("*", "").strip())
 
     # Find header row
-    first_column = sheet.iloc[:, 0].astype(str)
-    header_row = sheet.index[sheet.apply(
-        lambda row: row.astype(str).str.strip().eq("Crude oil, Brent").any(), axis=1)][0]
-    headers = sheet.iloc[header_row].astype(str).str.replace("*", "", regex=False).str.strip()
+    header_row = text.index[text.eq("Crude oil, Brent").any(axis=1)][0]
+    headers = list(text.loc[header_row])
 
     # Keep month rows
+    first_column = text.iloc[:, 0]
     is_month = first_column.str.fullmatch(r"\d{4}M\d{2}")
-    data = sheet[is_month].copy()
-    data.columns = headers
+    data = sheet[is_month.to_numpy()].copy()
+    data.columns = range(len(headers))
     data.index = pd.PeriodIndex([f"{m[:4]}-{m[5:]}" for m in first_column[is_month]], freq="M")
 
     # Pick our columns
     table = {}
     for name, label in WORLD_BANK_NAMES.items():
-        matches = [column for column in headers if column.startswith(label)]
+        matches = [n for n, column in enumerate(headers) if column.startswith(label)]
         if not matches:
             sys.exit(f"Could not find '{label}' in the World Bank file.")
         table[name] = pd.to_numeric(data[matches[0]], errors="coerce")
