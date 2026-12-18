@@ -1,19 +1,18 @@
 # Commodity-FX Transmission Analyzer
 
-South Africa buys almost all of its oil from other countries, but it earns a lot of its dollars by selling gold, platinum, coal and iron ore. This means commodity prices pull the country in two directions:
+South Africa is a small, open economy. Things that happen far away, like a jump in metal prices or a rise in US interest rates, can quickly show up in its currency, the rand, and in what its government pays to borrow.
 
-- When **oil** gets more expensive, South Africa has to pay out more dollars.
-- When **metals and coal** get more expensive, South Africa earns more dollars.
+This project looks at **two roads** that shocks from the outside world take into South Africa:
 
-These flows of dollars show up in two places. The first is the **rand**: when more dollars leave than come in, the rand tends to lose value. The second is the **interest rate** the government pays to borrow. A weaker rand makes imports more expensive, prices rise, and lenders ask for a higher interest rate to make up for it. When that rate goes up, the government bonds people already own lose value.
+**1. The trade road.** South Africa earns many of its dollars by selling gold, platinum, coal and iron ore, and it buys almost all of its oil from abroad. When commodity prices change, so does the number of dollars flowing in and out of the country. More dollars coming in should make the rand stronger. More going out should make it weaker.
 
-Commodities are not the only thing that matters. When US interest rates go up, or when investors around the world get scared, money tends to leave countries like South Africa and go somewhere safer. That can hit the rand and the bonds in the same way.
+**2. The money road.** Investors around the world move money in and out of countries like South Africa depending on how safe they feel. When US interest rates rise, safe US bonds become more attractive. When investors get scared, they pull money out of riskier places. Either way, money leaves South Africa: the rand weakens, and the government has to pay a higher interest rate to borrow. When that rate goes up, the government bonds people already own lose value.
 
-This project tries to separate these forces. It asks:
+This project measures how much each road matters. It asks:
 
-1. When oil or South Africa's export prices jump, how much do the rand and South African interest rates move, and for how long?
-2. Do commodities matter more or less than US interest rates and global fear?
-3. Has this link changed over the last 26 years?
+1. Which road moves the rand, and which moves South African bond yields?
+2. How big is each shock, and how long does it last?
+3. Have these links changed over the last 26 years?
 4. What does all this mean in dollars for someone who owns South African government bonds, with and without protection against the rand?
 
 **The goal is to understand how a shock travels through the economy, not to predict markets.**
@@ -147,9 +146,8 @@ Anything earlier in the list can move anything later in the same month, but not 
 
 **The shocks.** We give each outside force a surprise jump of a typical size, and follow what happens to the rand and the South African yield over the next 12 months:
 
-- an **oil** jump, which should cost South Africa dollars
-- an **export price** jump, which should bring dollars in
-- a **US rate** jump and a **VIX** jump, for comparison
+- **The trade road:** an **oil** jump, which should cost South Africa dollars, and an **export price** jump, which should bring dollars in
+- **The money road:** a **US rate** jump and a **VIX** jump
 
 Each result comes with a **95% range**, the band where the true effect most likely lies. If the range includes zero, the data cannot tell the effect apart from no effect at all, and we say so.
 
