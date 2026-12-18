@@ -314,7 +314,17 @@ The shortcut is almost perfect for moves of up to 1 point, and only drifts off b
 
 ## Conclusion
 
-*To be written after the first run. It will answer the four questions at the top in plain words, say what surprised us, and be honest about what the data could not show.*
+**1. The trade road moves the rand.** South Africa's export prices had the clearest link to the rand, both in the same month and a year later. A 10% rise in gold, platinum, coal and iron ore prices went with a rand about 2.3% stronger.
+
+**2. The money road moves the bonds.** US rates and global fear explain about a quarter of the surprises in the South African yield, while commodities explain only about 1%. When US yields rise by 1 point, South African yields rise by about 0.6 points in the same month. Global fear also travels down this road to the rand: a typical jump in the VIX left the rand 2.2% weaker a year later, and it was the costliest shock for a dollar investor.
+
+**3. Oil surprised us.** South Africa imports nearly all its oil, so a jump in oil should send dollars out and weaken the rand. Instead, a typical oil jump went with a rand 1.3% *stronger* a year later, and this held in both orders. The most likely reason is that oil rarely rises on its own. It tends to go up when the world economy is booming, and that also lifts metal prices and draws investors in. So in practice, oil behaves like the rest of the trade road. The extra cost of imports is real, but it is outweighed by everything that comes with it.
+
+**4. The links change over time.** The rolling regressions show that every link has moved a lot. The rand's sensitivity to oil is about zero today, while its link to export prices is close to its long-run level. The pull of US rates on South African yields has ranged from almost nothing to more than one-for-one.
+
+**5. For a dollar investor, the rand is the bigger risk.** Without protection, the worst 1 month in 20 lost 6.4%, and the worst month ever lost 22.5%. Protecting against the rand cut those to 2.4% and 11.2%, about half or less. But protection is not free: it cost about 0.23% a month in average return, or roughly 2.8% a year.
+
+**What the data could not show.** None of the commodity shocks had a clear effect on bond yields, so we cannot say the trade road reaches South African borrowing costs. And because the links have changed so much, these 26-year averages may not describe the next few years.
 
 ---
 
