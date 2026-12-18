@@ -330,7 +330,7 @@ The shortcut is almost perfect for moves of up to 1 point, and only drifts off b
 
 ## Dashboard
 
-The [dashboard](https://pvvdrv.github.io/Commodity-FX-Transmission-Analyzer/) puts the results on one page:
+The [dashboard](https://pvvdrv.github.io/Commodity-Fx-Transmission-Analyzer/) puts the results on one page:
 
 - **The data:** oil, the export price index, the rand and the South African yield since 2000
 - **The shocks:** what oil, export prices, US rates and the VIX do to the rand and the yield, with the 95% range
@@ -347,8 +347,8 @@ You need Python 3.11 or newer and a free [FRED API key](https://fred.stlouisfed.
 **1. Download the project and install what it needs**
 
 ```bash
-git clone https://github.com/pvvdrv/Commodity-FX-Transmission-Analyzer.git
-cd Commodity-FX-Transmission-Analyzer
+git clone https://github.com/pvvdrv/Commodity-Fx-Transmission-Analyzer.git
+cd Commodity-Fx-Transmission-Analyzer
 pip install -r requirements.txt
 ```
 
