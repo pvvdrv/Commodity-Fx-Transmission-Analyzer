@@ -61,3 +61,17 @@ def style_chart(chart, height, **layout):
 def chart_html(chart, name, first=False):
     return chart.to_html(full_html=False, include_plotlyjs="cdn" if first else False,
                          div_id=name, config={"displayModeBar": False, "responsive": True})
+
+
+# Prices chart
+def make_prices_chart(levels, changes):
+    exports = export_index(changes)
+    oil = levels["Oil"].loc[changes.index] / levels["Oil"].loc[changes.index[0]] * 100
+    chart = go.Figure()
+    chart.add_scatter(x=dates(exports.index), y=exports, name="Export prices", line={"color": BLACK, "width": 2},
+                      hovertemplate="%{y:.0f}")
+    chart.add_scatter(x=dates(oil.index), y=oil, name="Oil", line={"color": GREY, "width": 2},
+                      hovertemplate="%{y:.0f}")
+    style_chart(chart, 360, hovermode="x unified")
+    chart.update_xaxes(hoverformat="%B %Y")
+    return chart
