@@ -226,6 +226,34 @@ These results use data from February 2000 to November 2026, which is 322 months.
 
 The second half starts in July 2013. The averages are all close to zero, and the typical sizes are similar in both halves, so the changes are steady enough to use. Two things did shift: oil has been jumpier since 2013, and the rand has been calmer.
 
+### Step 3: Simple regressions
+
+**The rand** (the four forces explain 25% of its monthly moves):
+
+| Force | Sensitivity | In plain words | Clear? |
+| :--- | ---: | :--- | :---: |
+| Export prices | -0.23 | A 10% rise goes with a rand 2.3% **stronger** | Yes |
+| VIX | 0.24 | A 10-point jump in fear goes with a rand 2.4% **weaker** | Yes |
+| Oil | -0.05 | A 10% rise goes with a rand 0.5% **stronger** | Yes, but small |
+| US rate | 0.99 | No clear link | No |
+
+**The South African yield** (the four forces explain 22% of its monthly moves):
+
+| Force | Sensitivity | In plain words | Clear? |
+| :--- | ---: | :--- | :---: |
+| US rate | 0.58 | When the US yield rises 1 point, the South African yield rises about 0.6 points | Yes |
+| VIX | 0.03 | A 10-point jump in fear goes with a 0.26-point rise | Yes |
+| Oil | 0.00 | No link | No |
+| Export prices | 0.00 | No link | No |
+
+"Clear" means the p-value is below 0.05, so the link is unlikely to be chance.
+
+**Has the link changed?** The rolling 5-year regressions show the links move around a lot:
+
+- The rand's sensitivity to **export prices** has ranged from -0.55 to +0.08. It is -0.28 today, which is close to its long-run level.
+- The rand's sensitivity to **oil** has ranged from -0.22 to +0.02. Today it is about zero.
+- The yield's sensitivity to **US rates** has ranged from about 0 to 1.15. It is 0.46 today.
+
 ---
 
 ## Conclusion
