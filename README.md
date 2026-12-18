@@ -93,7 +93,14 @@ $$
 \text{Export price change} = w_1 \times \text{Gold change} + w_2 \times \text{Platinum change} + w_3 \times \text{Coal change} + w_4 \times \text{Iron ore change}
 $$
 
-The weights $w_1$ to $w_4$ are each commodity's share of South Africa's exports of the four, so they add up to 1. They come from South Africa's official trade figures and stay fixed for the whole period.
+The weights $w_1$ to $w_4$ are each commodity's share of South Africa's exports of the four, so they add up to 1. They use South Africa's 2025 export values, as listed by [World's Top Exports](https://www.worldstopexports.com/south-africas-top-10-exports), and stay fixed for the whole period.
+
+| Export | 2025 exports | Weight |
+| :--- | ---: | ---: |
+| Platinum and related metals | $11.86 billion | 36% |
+| Gold | $9.18 billion | 28% |
+| Iron ore | $6.14 billion | 19% |
+| Coal | $5.54 billion | 17% |
 
 *Example: if gold is 30% of the basket and gold rises 10% while the others stay the same, the index rises 3%.*
 
