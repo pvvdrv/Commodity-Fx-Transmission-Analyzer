@@ -31,3 +31,32 @@ The project goes through five steps, each building on the one before:
 | 3. Simple regressions | Measures how the rand and interest rates move with each force in the same month | What is the link right away, and has it changed? |
 | 4. The main model | Follows a shock over the next 12 months | How does a shock spread, and which force matters most? |
 | 5. The investor | Turns the results into dollar gains and losses on a bond | What does it mean for real money? |
+
+---
+
+## The Data
+
+All the data is free, monthly, and starts in January 2000, which is when South Africa's central bank began targeting inflation.
+
+**From the World Bank.** The World Bank publishes a free monthly sheet of commodity prices, known as the "Pink Sheet". It needs no account or key.
+
+| What | Why we need it |
+| :--- | :--- |
+| Brent oil | This is what South Africa pays for. |
+| Gold | One of South Africa's biggest exports. |
+| Platinum | South Africa mines most of the world's platinum. |
+| South African coal | The price at Richards Bay, South Africa's main coal port. |
+| Iron ore | Another large export. |
+
+**From FRED.** FRED is the free economic database run by the Federal Reserve Bank of St. Louis.
+
+| What | Why we need it | Code |
+| :--- | :--- | :--- |
+| The VIX | Often called the "fear index". It rises when investors are worried. | `VIXCLS` |
+| US 10-year bond yield | The interest rate on US government bonds. When it rises, safe US bonds pull money away from riskier countries. | `GS10` |
+| Rand per US dollar | How many rand it takes to buy one dollar. A higher number means a weaker rand. | `EXSFUS` |
+| South Africa 10-year bond yield | The interest rate the South African government pays to borrow for ten years. | `IRLTLT01ZAM156N` |
+| US 3-month interest rate | Needed to work out the cost of protecting against the rand. | `TB3MS` |
+| South Africa 3-month interest rate | As above, for South Africa. | `IR3TIB01ZAM156N` |
+
+A **bond yield** is the yearly return you get from buying a bond at today's price and holding it. When the yield goes up, the bond's price goes down, and the other way round.
