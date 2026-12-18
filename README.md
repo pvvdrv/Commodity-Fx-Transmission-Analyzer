@@ -254,6 +254,30 @@ The second half starts in July 2013. The averages are all close to zero, and the
 - The rand's sensitivity to **oil** has ranged from -0.22 to +0.02. Today it is about zero.
 - The yield's sensitivity to **US rates** has ranged from about 0 to 1.15. It is 0.46 today.
 
+### Step 4: The main model
+
+The model chose to look back **2 months**. The table shows what a typical surprise does after 12 months:
+
+| Shock (typical size) | Rand after 12 months | Clear? | SA yield after 12 months | Clear? |
+| :--- | ---: | :---: | ---: | :---: |
+| Oil up 9.0% | 1.3% stronger | Yes | +0.02 points | No |
+| Export prices up 4.0% | 1.5% stronger | Yes | 0.00 points | No |
+| US rate up 0.20 points | 0.2% stronger | No | +0.12 points | Yes |
+| VIX up 4.4 points | 2.2% weaker | Yes | +0.05 points | No |
+
+"Clear" means the 95% range does not include zero. With the commodities placed first in the order, the answers keep the same direction and a similar size. Oil then makes the rand 1.9% stronger and export prices make it 1.8% stronger, so the order is not driving the result.
+
+**What moves South African yields** (share of the yield's surprises over 12 months):
+
+| Source | Share |
+| :--- | ---: |
+| The yield itself | 56.3% |
+| Rand | 16.5% |
+| VIX | 13.0% |
+| US rate | 12.9% |
+| Export prices | 0.8% |
+| Oil | 0.4% |
+
 ---
 
 ## Conclusion
