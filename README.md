@@ -84,3 +84,17 @@ $$
 *Example: oil goes from $80 to $86. That is a 7.5% change. A yield that goes from 9.0% to 9.3% has changed by 0.3 points.*
 
 **Checking the changes are steady.** The methods we use later assume each series moves around a steady average, without drifting off. To check this, we split the 26 years in half and compare the two halves. For each series, we look at the average change and the typical size of a change (the standard deviation). If both halves look roughly alike, the series is steady enough to use.
+
+### Step 2: One price for what South Africa sells
+
+Instead of putting four separate export prices into the model, we combine them into one **export price index**. It works like a shopping basket: each commodity counts according to how much of it South Africa sells.
+
+$$
+\text{Export price change} = w_1 \times \text{Gold change} + w_2 \times \text{Platinum change} + w_3 \times \text{Coal change} + w_4 \times \text{Iron ore change}
+$$
+
+The weights $w_1$ to $w_4$ are each commodity's share of South Africa's exports of the four, so they add up to 1. They come from South Africa's official trade figures and stay fixed for the whole period.
+
+*Example: if gold is 30% of the basket and gold rises 10% while the others stay the same, the index rises 3%.*
+
+Using one index keeps the model small, and lets us compare one clear thing South Africa buys (oil) against one clear thing it sells.
