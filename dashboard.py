@@ -1,0 +1,63 @@
+# Import packages
+from pathlib import Path
+from string import Template
+
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+from get_data import export_index, get_changes, get_levels
+from investor import monthly_returns, shocks_in_dollars, worst_months
+from model import SHOCKS, after_a_year, fit_model, follow_shocks, shock_sizes, yield_breakdown
+from regressions import rolling
+
+# File locations
+TEMPLATE = Path("template.html")
+PAGE = Path("docs/index.html")
+
+# Plain colours
+BLACK = "#111111"
+GREY = "#8c8c8c"
+BLUE = "#2f5fb3"
+BAND = "rgba(0, 0, 0, 0.12)"
+
+# Shock labels
+SHOCK_NAMES = {"Oil": "Oil jump", "Export prices": "Export price jump",
+               "US rate": "US rate jump", "VIX": "Global fear jump"}
+SHOCK_SIZES = {"Oil": "oil", "Export prices": "export prices",
+               "US rate": "US rate", "VIX": "global fear"}
+SHOCK_UNITS = {"Oil": "%", "Export prices": "%", "US rate": " points", "VIX": " points"}
+
+
+# Month names
+def long_month(month):
+    return month.strftime("%B %Y")
+
+
+# Months to dates
+def dates(index):
+    return index.to_timestamp()
+
+
+# Table rows
+def table_row(cells, tag="td", numbers=False):
+    style = ' class="number"' if numbers else ""
+    first, *rest = cells
+    return f"<tr><{tag}>{first}</{tag}>" + "".join(f"<{tag}{style}>{cell}</{tag}>" for cell in rest) + "</tr>"
+
+
+# Plain chart style
+def style_chart(chart, height, **layout):
+    chart.update_layout(
+        height=height, margin={"l": 8, "r": 8, "t": 30, "b": 8},
+        paper_bgcolor="white", plot_bgcolor="white",
+        font={"family": "Arial, Helvetica, sans-serif", "size": 13, "color": "#333"},
+        hoverlabel={"bgcolor": "white", "font": {"color": "#111"}},
+        legend={"orientation": "h", "x": 0, "y": 1.02, "yanchor": "bottom"}, **layout)
+    chart.update_xaxes(fixedrange=True, automargin=True, showgrid=False, linecolor=BLACK)
+    chart.update_yaxes(fixedrange=True, automargin=True, gridcolor="#e5e5e5")
+
+
+# Chart to HTML
+def chart_html(chart, name, first=False):
+    return chart.to_html(full_html=False, include_plotlyjs="cdn" if first else False,
+                         div_id=name, config={"displayModeBar": False, "responsive": True})
