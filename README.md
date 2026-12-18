@@ -147,3 +147,57 @@ Anything earlier in the list can move anything later in the same month, but not 
 Each result comes with a **95% range**, the band where the true effect most likely lies. If the range includes zero, the data cannot tell the effect apart from no effect at all, and we say so.
 
 **What matters most.** Finally, we look at all the surprises in the South African yield over 12 months, and measure what share of them comes from each of the six series.
+
+### Step 5: What it means for an investor
+
+Picture a US investor who puts $100 million into a new South African 10-year government bond that pays interest twice a year.
+
+**The bond price.** A bond's price is the value today of all the payments it will make: the regular interest payments, plus the money paid back at the end. Money in the future is worth less than money today, so each payment is discounted using the yield:
+
+$$
+P = \sum_{t=1}^{n} \frac{C}{(1+r)^t} + \frac{F}{(1+r)^n}
+$$
+
+- $C$ is each interest payment.
+- $F$ is the amount paid back at the end.
+- $r$ is the yield for each period (half the yearly yield, since it pays twice a year).
+- $n$ is the number of payments (20 for 10 years).
+
+**A quicker estimate.** Investors often use a shortcut to see how much the price moves when the yield changes:
+
+$$
+\frac{\Delta P}{P} \approx -D \times \Delta y + \frac{1}{2} \times C_x \times (\Delta y)^2
+$$
+
+- $\Delta y$ is the change in yield.
+- **Duration** ($D$) is how sensitive the price is to the yield. A duration of 6.5 means the price falls about 6.5% when the yield rises by 1 point.
+- **Convexity** ($C_x$) is a small correction, because the price does not move in a straight line as the yield changes.
+
+We work out the price both ways and compare them. The shortcut should be very close for small moves and drift off for large ones, and this shows by how much.
+
+**Without protection.** The US investor can lose money in two ways: the bond price falls when the yield rises, and the rand loses value against the dollar, so the bond is worth fewer dollars.
+
+$$
+\text{Dollar return} \approx \text{Interest earned} + \text{Price change} - \text{Rand change}
+$$
+
+*Example: the yield rises by 0.5 points, the bond has a duration of 6.5, and the rand weakens by 3%. The price falls about 3.25%, so the investor loses about 6% in dollars, before the interest earned that month.*
+
+**With protection.** The investor can remove the rand risk with a **forward contract**: an agreement today on the exact rate at which they will swap rand back into dollars next month. The forward rate is set by the gap between the two countries' interest rates. This is called **covered interest parity**:
+
+$$
+F = S \times \frac{1 + r_{SA}/12}{1 + r_{US}/12}
+$$
+
+Here $S$ is today's rand per dollar, and $r_{SA}$ and $r_{US}$ are the 3-month interest rates. South African rates are usually higher, so the protection costs about the gap between them each month:
+
+$$
+\text{Protected dollar return} \approx \text{Interest earned} + \text{Price change} - \frac{r_{SA} - r_{US}}{12}
+$$
+
+Comparing the two shows how much of the risk comes from the bond itself, and how much from the rand.
+
+**Putting numbers on it.** We use these formulas in two ways:
+
+1. **The shocks in dollars.** We feed the rand and yield moves from Step 4 into the formulas, to see what a typical oil or export price shock costs the investor.
+2. **The real history.** We work out the investor's dollar return for every month since 2000, with and without protection. Then we find the **worst 1 month in 20**, which is the loss that was only beaten in the worst 5% of months, and the **average loss in those worst months**. This uses what actually happened, instead of assuming returns follow a bell curve.
