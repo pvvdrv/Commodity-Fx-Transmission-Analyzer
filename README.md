@@ -272,3 +272,29 @@ On Windows, you may need `py` instead of `python`. This downloads the latest dat
 | `investor.py` | Works out bond prices and dollar returns, with and without protection |
 | `dashboard.py` | Builds the dashboard, using the layout in `template.html` |
 | `test_analyzer.py` | Checks that the maths works, by running `pytest` |
+
+---
+
+## Limits
+
+- **Monthly averages.** They smooth out fast moves inside a month, so short, sharp shocks look smaller than they were.
+- **Platinum stands in for a group.** Much of South Africa's income from platinum mines comes from palladium and rhodium, which the World Bank does not cover.
+- **Fixed weights.** The export weights come from one recent year, but South Africa's mix of exports has changed since 2000.
+- **The order is an assumption.** Step 4 decides what can affect what within a month. We test a different order, but cannot rule out all others.
+- **Very different times.** 2000 to 2026 includes the 2008 crisis, the 2015 change of finance minister, and Covid. The main model assumes the links stay the same throughout, which the rolling regressions help check.
+- **Simple protection.** The forward contract ignores fees and the small gaps seen in real markets.
+- **The past is not the future.**
+
+---
+
+## References
+
+1. **Lütkepohl, H. (2005). *New Introduction to Multiple Time Series Analysis*. Springer.** The standard guide to VAR models and shocks.
+2. **Fabozzi, F. J. (2012). *Bond Markets, Analysis, and Strategies*. Pearson.** Bond pricing, duration and convexity.
+3. **Cashin, P., Céspedes, L. F. & Sahay, R. (2004). "Commodity Currencies and the Real Exchange Rate". *Journal of Development Economics*.** Builds a price index of each country's own commodity exports, and shows it moves their currency.
+4. **Rey, H. (2013). "Dilemma not Trilemma: The Global Financial Cycle and Monetary Policy Independence". Federal Reserve Bank of Kansas City.** Why US rates and global fear move money in and out of countries like South Africa.
+5. **Hull, J. C. (2021). *Options, Futures, and Other Derivatives*. Pearson.** Forward contracts and covered interest parity.
+
+---
+
+*This is an educational project, not investment advice.*
