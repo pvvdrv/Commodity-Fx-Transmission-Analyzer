@@ -119,3 +119,12 @@ def test_read_world_bank():
     assert prices.loc["2000-02", "Oil"] == 29
     assert prices.loc["2000-01", "Coal"] == 31
     assert pd.isna(prices.loc["2000-01", "Platinum"])
+
+
+# Dashboard wording
+def test_dashboard_words():
+    from dashboard import money, rand_words
+    assert rand_words(1.5) == "1.5% weaker"
+    assert rand_words(-2.0) == "2.0% stronger"
+    assert money(-2.43) == "-$2.43m"
+    assert money(0.001) == "$0.00m"
