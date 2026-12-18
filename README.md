@@ -116,3 +116,34 @@ Each $b$ is a **sensitivity**. It works like a beta in finance.
 The **$R^2$** tells us how much of the rand's movement these four forces explain together, from 0% (nothing) to 100% (everything). We run the same regression for the South African bond yield.
 
 **Has the link changed?** A single regression over 26 years gives one answer for the whole period. But oil might have mattered a lot in the 2000s and less later on. So we also run a **rolling regression**: take the first 5 years of data (January 2000 to December 2004), run the regression, and record the $b$'s. Then move the window forward by one month and do it again, all the way to the latest month. Plotting the $b$'s over time shows whether the link has stayed the same, and when it shifted.
+
+### Step 4: The main model
+
+The regressions only look at what happens in the same month. But a shock can take time to spread. An oil jump this month might weaken the rand next month, and push up interest rates the month after.
+
+To follow this, we use a **vector autoregression**, or VAR. The idea is simple: each month's change in each series is explained by what happened to all of the series over the last few months. In effect, it is six regressions run side by side, one for each series.
+
+$$
+y_t = c + A_1 \, y_{t-1} + A_2 \, y_{t-2} + \dots + A_p \, y_{t-p} + e_t
+$$
+
+- $y_t$ is the list of this month's six changes: VIX, US rate, oil, export prices, rand and South African yield.
+- $A_1, A_2, \dots$ show how much last month, the month before, and so on matter.
+- $p$ is how many months back the model looks. A standard score called AIC picks it, up to 6 months.
+- $e_t$ is the **surprise**: the part of this month that the past could not explain.
+
+**The order of events.** Surprises often happen in the same month, so the model needs a rule for what can affect what straight away. We use this order:
+
+**Global fear → US rates → Oil → Export prices → Rand → South African yield**
+
+Anything earlier in the list can move anything later in the same month, but not the other way round. In plain words: the outside world can move South Africa right away, but South Africa is too small to move world oil prices or US interest rates. This is an assumption, so we also run the model with a different order to see if the answers change.
+
+**The shocks.** We give each outside force a surprise jump of a typical size, and follow what happens to the rand and the South African yield over the next 12 months:
+
+- an **oil** jump, which should cost South Africa dollars
+- an **export price** jump, which should bring dollars in
+- a **US rate** jump and a **VIX** jump, for comparison
+
+Each result comes with a **95% range**, the band where the true effect most likely lies. If the range includes zero, the data cannot tell the effect apart from no effect at all, and we say so.
+
+**What matters most.** Finally, we look at all the surprises in the South African yield over 12 months, and measure what share of them comes from each of the six series.
