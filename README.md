@@ -278,6 +278,38 @@ The model chose to look back **2 months**. The table shows what a typical surpri
 | Export prices | 0.8% |
 | Oil | 0.4% |
 
+### Step 5: The investor
+
+The latest South African 10-year yield is **8.76%**. A new 10-year bond at that yield has a duration of **6.57** and a convexity of **57.2**.
+
+**Exact price against the shortcut:**
+
+| Yield move | Exact price change | Shortcut | Gap |
+| :--- | ---: | ---: | ---: |
+| -3 points | +22.57% | +22.29% | -0.27 |
+| -1 point | +6.87% | +6.86% | -0.01 |
+| +1 point | -6.30% | -6.29% | +0.01 |
+| +3 points | -17.37% | -17.14% | +0.23 |
+
+The shortcut is almost perfect for moves of up to 1 point, and only drifts off by about a quarter of a percent for very large moves.
+
+**What a typical shock does to $100 million after 12 months** (not counting interest):
+
+| Shock | Without protection | With protection |
+| :--- | ---: | ---: |
+| Oil up 9.0% | +$1.17m | -$0.15m |
+| Export prices up 4.0% | +$1.51m | -$0.01m |
+| US rate up 0.20 points | -$0.53m | -$0.75m |
+| VIX up 4.4 points | -$2.43m | -$0.33m |
+
+**The real history**, monthly dollar returns since 2000:
+
+| | Average month | Worst 1 in 20 | Average of worst months | Worst ever |
+| :--- | ---: | ---: | ---: | ---: |
+| The bond in rand | 0.89% | -1.97% | -3.89% | -10.78% |
+| Without protection | 0.67% | -6.44% | -11.02% | -22.48% |
+| With protection | 0.44% | -2.39% | -4.33% | -11.18% |
+
 ---
 
 ## Conclusion
