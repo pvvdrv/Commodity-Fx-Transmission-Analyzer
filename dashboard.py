@@ -124,3 +124,17 @@ def make_shock_chart(paths):
     chart.update_xaxes(dtick=3)
     chart.update_xaxes(title="Months after the shock", row=len(SHOCKS))
     return chart
+
+
+# Yield breakdown chart
+def make_breakdown_chart(shares):
+    shares = shares.sort_values()
+    names = {"SA yield": "The yield itself", "Rand": "Rand", "VIX": "Global fear",
+             "US rate": "US rate", "Export prices": "Export prices", "Oil": "Oil"}
+    chart = go.Figure(go.Bar(x=shares, y=[names[name] for name in shares.index], orientation="h",
+                             marker_color=BLACK, text=[f"{share:.1f}%" for share in shares],
+                             textposition="outside", cliponaxis=False, hoverinfo="skip"))
+    style_chart(chart, 300)
+    chart.update_xaxes(ticksuffix="%", range=[0, shares.max() * 1.2], showgrid=True, gridcolor="#e5e5e5")
+    chart.update_yaxes(showgrid=False)
+    return chart
