@@ -225,3 +225,50 @@ The [dashboard](https://pvvdrv.github.io/Commodity-FX-Transmission-Analyzer/) pu
 - **Has it changed?** The rolling 5-year sensitivities
 - **What matters most:** the share of yield surprises from each force
 - **The investor:** returns with and without protection, and the worst months
+
+---
+
+## How to Run It
+
+You need Python 3.11 or newer and a free [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html). The World Bank data needs no key.
+
+**1. Download the project and install what it needs**
+
+```bash
+git clone https://github.com/pvvdrv/Commodity-FX-Transmission-Analyzer.git
+cd Commodity-FX-Transmission-Analyzer
+pip install -r requirements.txt
+```
+
+**2. Save your FRED key**
+
+On Windows, run this and then open a new terminal:
+
+```powershell
+setx FRED_API_KEY "your-key-here"
+```
+
+On Mac or Linux:
+
+```bash
+export FRED_API_KEY="your-key-here"
+```
+
+Keep the key private, and never put it in the code.
+
+**3. Run it**
+
+```bash
+python dashboard.py
+```
+
+On Windows, you may need `py` instead of `python`. This downloads the latest data and saves the page as `docs/index.html`. Each step can also be run on its own:
+
+| File | What it does |
+| :--- | :--- |
+| `get_data.py` | Downloads the data, builds the export price index, and stops if anything is missing |
+| `regressions.py` | Runs the simple and rolling regressions |
+| `model.py` | Builds the main model, the shocks and the breakdown |
+| `investor.py` | Works out bond prices and dollar returns, with and without protection |
+| `dashboard.py` | Builds the dashboard, using the layout in `template.html` |
+| `test_analyzer.py` | Checks that the maths works, by running `pytest` |
