@@ -98,3 +98,21 @@ The weights $w_1$ to $w_4$ are each commodity's share of South Africa's exports 
 *Example: if gold is 30% of the basket and gold rises 10% while the others stay the same, the index rises 3%.*
 
 Using one index keeps the model small, and lets us compare one clear thing South Africa buys (oil) against one clear thing it sells.
+
+### Step 3: Simple regressions
+
+Before the main model, we start with a simple question: **in the same month, how much does the rand move when each of the other forces moves?**
+
+A regression finds the line that best fits the data. Here, it tells us how much the rand tends to move for each one-unit move in oil, export prices, US rates and the VIX, while holding the others fixed:
+
+$$
+\text{Rand change} = a + b_1 \times \text{Oil change} + b_2 \times \text{Export price change} + b_3 \times \text{US rate change} + b_4 \times \text{VIX change} + \text{error}
+$$
+
+Each $b$ is a **sensitivity**. It works like a beta in finance.
+
+*Example: if $b_1 = 0.15$, then in months when oil rose 10%, the rand was on average 1.5% weaker.*
+
+The **$R^2$** tells us how much of the rand's movement these four forces explain together, from 0% (nothing) to 100% (everything). We run the same regression for the South African bond yield.
+
+**Has the link changed?** A single regression over 26 years gives one answer for the whole period. But oil might have mattered a lot in the 2000s and less later on. So we also run a **rolling regression**: take the first 5 years of data (January 2000 to December 2004), run the regression, and record the $b$'s. Then move the window forward by one month and do it again, all the way to the latest month. Plotting the $b$'s over time shows whether the link has stayed the same, and when it shifted.
