@@ -211,7 +211,20 @@ Comparing the two shows how much of the risk comes from the bond itself, and how
 
 ## Results
 
-*To be added after the first run, with the numbers as they come out.*
+These results use data from February 2000 to November 2026, which is 322 months. Remember that for the rand, a **negative** number means the rand got **stronger**, because it took fewer rand to buy a dollar.
+
+### Step 1: Are the changes steady?
+
+| Series | First half: average | First half: typical size | Second half: average | Second half: typical size |
+| :--- | ---: | ---: | ---: | ---: |
+| VIX (points) | -0.04 | 4.36 | 0.04 | 4.64 |
+| US rate (points) | -0.03 | 0.23 | 0.02 | 0.19 |
+| Oil (%) | 1.28 | 8.82 | 0.52 | 10.59 |
+| Export prices (%) | 1.05 | 4.41 | 0.42 | 4.30 |
+| Rand (%) | 0.39 | 4.17 | 0.37 | 3.18 |
+| SA yield (points) | -0.03 | 0.33 | 0.01 | 0.32 |
+
+The second half starts in July 2013. The averages are all close to zero, and the typical sizes are similar in both halves, so the changes are steady enough to use. Two things did shift: oil has been jumpier since 2013, and the rand has been calmer.
 
 ---
 
