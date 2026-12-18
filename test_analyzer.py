@@ -3,7 +3,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from get_data import WEIGHTS, get_changes
+from io import BytesIO
+
+from get_data import WEIGHTS, get_changes, read_world_bank
 from investor import (bond_price, compare_methods, duration_convexity, exact_change,
                       monthly_returns, worst_months)
 from regressions import DRIVERS, same_month
@@ -99,3 +101,21 @@ def test_worst_months():
     table = worst_months(returns)
     assert table.loc["Test", "Worst ever"] == 1
     assert table.loc["Test", "Average of worst"] == pytest.approx(3)
+
+
+# World Bank file layout
+def test_read_world_bank():
+    names = [None, "Crude oil, average", "Crude oil, Brent", "Coal, South African **",
+             "Iron ore, cfr spot", "Gold", "Platinum"]
+    rows = [["World Bank Commodity Price Data"] + [None] * 6, [None] * 7, names,
+            [None, "($/bbl)", "($/bbl)", "($/mt)", "($/dmtu)", "($/troy oz)", "($/troy oz)"]]
+    rows += [["1999M12", 25, 25, 30, 12, 290, 440], ["2000M01", 26, 27, 31, 13, 285, ".."],
+             ["2000M02", 28, 29, 32, 14, 300, 500]]
+    file = BytesIO()
+    pd.DataFrame(rows).to_excel(file, sheet_name="Monthly Prices", header=False, index=False)
+    file.seek(0)
+    prices = read_world_bank(file)
+    assert list(prices.index.astype(str)) == ["2000-01", "2000-02"]
+    assert prices.loc["2000-02", "Oil"] == 29
+    assert prices.loc["2000-01", "Coal"] == 31
+    assert pd.isna(prices.loc["2000-01", "Platinum"])
