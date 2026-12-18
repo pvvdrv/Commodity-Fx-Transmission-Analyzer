@@ -201,3 +201,27 @@ Comparing the two shows how much of the risk comes from the bond itself, and how
 
 1. **The shocks in dollars.** We feed the rand and yield moves from Step 4 into the formulas, to see what a typical oil or export price shock costs the investor.
 2. **The real history.** We work out the investor's dollar return for every month since 2000, with and without protection. Then we find the **worst 1 month in 20**, which is the loss that was only beaten in the worst 5% of months, and the **average loss in those worst months**. This uses what actually happened, instead of assuming returns follow a bell curve.
+
+---
+
+## Results
+
+*To be added after the first run, with the numbers as they come out.*
+
+---
+
+## Conclusion
+
+*To be written after the first run. It will answer the four questions at the top in plain words, say what surprised us, and be honest about what the data could not show.*
+
+---
+
+## Dashboard
+
+The [dashboard](https://pvvdrv.github.io/Commodity-FX-Transmission-Analyzer/) puts the results on one page:
+
+- **The data:** oil, the export price index, the rand and the South African yield since 2000
+- **The shocks:** what oil, export prices, US rates and the VIX do to the rand and the yield, with the 95% range
+- **Has it changed?** The rolling 5-year sensitivities
+- **What matters most:** the share of yield surprises from each force
+- **The investor:** returns with and without protection, and the worst months
