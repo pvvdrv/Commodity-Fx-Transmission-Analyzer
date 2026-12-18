@@ -160,3 +160,39 @@ def make_rolling_chart(changes):
     chart.update_xaxes(hoverformat="%B %Y")
     chart.update_annotations(font={"size": 14, "color": BLACK}, x=0, xanchor="left")
     return chart
+
+
+# Growth of $100
+def make_growth_chart(returns):
+    chart = go.Figure()
+    styles = {"Without protection": {"color": BLACK, "width": 2}, "With protection": {"color": BLUE, "width": 2}}
+    for name, style in styles.items():
+        value = 100 * (1 + returns[name] / 100).cumprod()
+        chart.add_scatter(x=dates(value.index), y=value, name=name, line=style, hovertemplate="$%{y:,.0f}")
+    style_chart(chart, 380, hovermode="x unified")
+    chart.update_xaxes(hoverformat="%B %Y")
+    chart.update_yaxes(tickprefix="$", rangemode="tozero")
+    return chart
+
+
+# Returns table
+def make_returns_table(table):
+    rows = [table_row(["", "Average month", "Worst 1 in 20", "Average of worst", "Worst ever"], "th", True)]
+    for name, row in table.loc[["Without protection", "With protection"]].iterrows():
+        rows.append(table_row([name] + [f"{row[column]:.2f}%" for column in table.columns], numbers=True))
+    return f"<table>{''.join(rows)}</table>"
+
+
+# Shock table
+def make_shock_table(table):
+    rows = [table_row(["Shock", "Without protection", "With protection"], "th", True)]
+    for shock, row in table.iterrows():
+        rows.append(table_row([SHOCK_NAMES[shock], money(row["Dollar result ($m)"]),
+                               money(row["Protected result ($m)"])], numbers=True))
+    return f"<table>{''.join(rows)}</table>"
+
+
+# Money format
+def money(millions):
+    sign = "" if round(millions, 2) == 0 else "-" if millions < 0 else "+"
+    return f"{sign}${abs(millions):.2f}m"
