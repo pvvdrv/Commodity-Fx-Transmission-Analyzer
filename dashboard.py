@@ -138,3 +138,25 @@ def make_breakdown_chart(shares):
     chart.update_xaxes(ticksuffix="%", range=[0, shares.max() * 1.2], showgrid=True, gridcolor="#e5e5e5")
     chart.update_yaxes(showgrid=False)
     return chart
+
+
+# Rolling chart
+def make_rolling_chart(changes):
+    # Flip so up is stronger
+    rand = -rolling(changes, "Rand")
+    bonds = rolling(changes, "SA yield")
+    chart = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.1,
+                          subplot_titles=["Rand: export prices in black, oil in grey",
+                                          "South African yield: US rate"])
+    chart.add_scatter(x=dates(rand.index), y=rand["Export prices"], name="Export prices",
+                      line={"color": BLACK, "width": 2}, hovertemplate="%{y:.2f}", row=1, col=1)
+    chart.add_scatter(x=dates(rand.index), y=rand["Oil"], name="Oil",
+                      line={"color": GREY, "width": 2}, hovertemplate="%{y:.2f}", row=1, col=1)
+    chart.add_scatter(x=dates(bonds.index), y=bonds["US rate"], name="US rate",
+                      line={"color": BLUE, "width": 2}, hovertemplate="%{y:.2f}", row=2, col=1)
+    for row in (1, 2):
+        chart.add_hline(y=0, line={"color": GREY, "width": 1}, row=row, col=1)
+    style_chart(chart, 520, hovermode="x unified", showlegend=False)
+    chart.update_xaxes(hoverformat="%B %Y")
+    chart.update_annotations(font={"size": 14, "color": BLACK}, x=0, xanchor="left")
+    return chart
