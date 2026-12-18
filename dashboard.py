@@ -94,3 +94,33 @@ def make_markets_chart(levels):
     chart.update_annotations(font={"size": 14, "color": BLACK}, x=0, xanchor="left")
     chart.update_layout(showlegend=False)
     return chart
+
+
+# Shock panels
+def make_shock_chart(paths):
+    titles = []
+    for shock in SHOCKS:
+        titles += [f"{SHOCK_NAMES[shock]}: rand (%)", f"{SHOCK_NAMES[shock]}: SA yield (points)"]
+    chart = make_subplots(rows=len(SHOCKS), cols=2, subplot_titles=titles,
+                          vertical_spacing=0.07, horizontal_spacing=0.1)
+
+    for row, shock in enumerate(SHOCKS, start=1):
+        for col, response in enumerate(["Rand", "SA yield"], start=1):
+            # Flip rand so up is stronger
+            sign = -1 if response == "Rand" else 1
+            line = sign * paths[(shock, response, "Effect")]
+            low = sign * paths[(shock, response, "Low")]
+            high = sign * paths[(shock, response, "High")]
+            steps = list(paths.index)
+            chart.add_scatter(x=steps + steps[::-1], y=list(high) + list(low[::-1]), fill="toself",
+                              fillcolor=BAND, line={"width": 0}, hoverinfo="skip", showlegend=False,
+                              row=row, col=col)
+            chart.add_scatter(x=steps, y=line, mode="lines", line={"color": BLACK, "width": 2}, showlegend=False,
+                              hovertemplate="Month %{x}: %{y:.2f}<extra></extra>", row=row, col=col)
+            chart.add_hline(y=0, line={"color": GREY, "width": 1}, row=row, col=col)
+
+    style_chart(chart, 200 * len(SHOCKS) + 40)
+    chart.update_annotations(font={"size": 13, "color": BLACK})
+    chart.update_xaxes(dtick=3)
+    chart.update_xaxes(title="Months after the shock", row=len(SHOCKS))
+    return chart
