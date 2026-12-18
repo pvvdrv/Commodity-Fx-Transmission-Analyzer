@@ -196,3 +196,41 @@ def make_shock_table(table):
 def money(millions):
     sign = "" if round(millions, 2) == 0 else "-" if millions < 0 else "+"
     return f"{sign}${abs(millions):.2f}m"
+
+
+# Rand words
+def rand_words(effect):
+    return f"{abs(effect):.1f}% {'weaker' if effect > 0 else 'stronger'}"
+
+
+# What we found
+def describe_findings(year, shares, returns_table, dollars):
+    clear = lambda shock, response: " This is clear." if year.loc[(shock, response), "Clear?"] else " This is not clear."
+    commodity_share = shares[["Oil", "Export prices"]].sum()
+    money_share = shares[["US rate", "VIX"]].sum()
+    unprotected, protected = returns_table.loc["Without protection"], returns_table.loc["With protection"]
+    cost = (unprotected["Average month"] - protected["Average month"]) * 12
+    costliest = dollars["Dollar result ($m)"].idxmin()
+
+    exports_clear = year.loc[("Export prices", "Rand"), "Clear?"]
+    oil_effect = year.loc[("Oil", "Rand"), "Effect"]
+    findings = [
+        ("The trade road moves the rand." if exports_clear else "The trade road's pull on the rand is not clear.",
+         f"A typical jump in export prices left the rand "
+         f"{rand_words(year.loc[('Export prices', 'Rand'), 'Effect'])} a year later."
+         + clear("Export prices", "Rand")),
+        ("The money road moves the bonds." if money_share > commodity_share else "Commodities matter more for the bonds.",
+         f"US rates and global fear explain {money_share:.0f}% of the surprises in the South African yield. "
+         f"Commodities explain {commodity_share:.0f}%."),
+        ("Oil does not behave like an import bill." if oil_effect < 0 else "Oil behaves like an import bill.",
+         f"A typical oil jump left the rand {rand_words(oil_effect)} a year later." + clear("Oil", "Rand")
+         + (" Oil tends to rise when the world economy is doing well, which also helps South Africa."
+            if oil_effect < 0 else "")),
+        ("Global fear is the costliest shock." if costliest == "VIX" else f"The costliest shock is the {SHOCK_NAMES[costliest].lower()}.",
+         f"Without protection, a typical {SHOCK_SIZES[costliest]} jump costs about "
+         f"${abs(dollars.loc[costliest, 'Dollar result ($m)']):.1f} million on $100 million."),
+        ("The rand is the bigger risk for a dollar investor.",
+         f"Protection cut the worst 1-in-20 month from {unprotected['Worst 1 in 20']:.1f}% "
+         f"to {protected['Worst 1 in 20']:.1f}%, but cost about {cost:.1f}% a year in average return."),
+    ]
+    return "<ul>" + "".join(f"<li><strong>{title}</strong> {text}</li>" for title, text in findings) + "</ul>"
