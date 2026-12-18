@@ -60,3 +60,27 @@ All the data is free, monthly, and starts in January 2000, which is when South A
 | South Africa 3-month interest rate | As above, for South Africa. | `IR3TIB01ZAM156N` |
 
 A **bond yield** is the yearly return you get from buying a bond at today's price and holding it. When the yield goes up, the bond's price goes down, and the other way round.
+
+---
+
+## How It Works
+
+### Step 1: Monthly changes
+
+Prices and rates drift a long way over time. Oil, for example, has been below $20 and above $130 since 2000. If we compared these raw levels, we would mostly see two things trending together, even if one does not really affect the other. So instead we look at **how much each one changes from month to month**.
+
+For prices (oil, metals, the rand), we use the percentage change:
+
+$$
+\text{Change} = \left( \frac{\text{This month}}{\text{Last month}} - 1 \right) \times 100
+$$
+
+For yields, interest rates and the VIX, which are already in percentages or points, we just take the difference:
+
+$$
+\text{Change} = \text{This month} - \text{Last month}
+$$
+
+*Example: oil goes from $80 to $86. That is a 7.5% change. A yield that goes from 9.0% to 9.3% has changed by 0.3 points.*
+
+**Checking the changes are steady.** The methods we use later assume each series moves around a steady average, without drifting off. To check this, we split the 26 years in half and compare the two halves. For each series, we look at the average change and the typical size of a change (the standard deviation). If both halves look roughly alike, the series is steady enough to use.
