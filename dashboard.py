@@ -75,3 +75,22 @@ def make_prices_chart(levels, changes):
     style_chart(chart, 360, hovermode="x unified")
     chart.update_xaxes(hoverformat="%B %Y")
     return chart
+
+
+# Rand and yields chart
+def make_markets_chart(levels):
+    chart = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.08,
+                          subplot_titles=["Rand per US dollar",
+                                          "10-year bond yields (%): South Africa in black, US in grey"])
+    x = dates(levels.index)
+    chart.add_scatter(x=x, y=levels["Rand"], name="Rand per dollar", line={"color": BLACK, "width": 2},
+                      hovertemplate="R%{y:.2f}", showlegend=False, row=1, col=1)
+    chart.add_scatter(x=x, y=levels["SA yield"], name="South Africa", line={"color": BLACK, "width": 2},
+                      hovertemplate="%{y:.2f}%", row=2, col=1)
+    chart.add_scatter(x=x, y=levels["US rate"], name="United States", line={"color": GREY, "width": 2},
+                      hovertemplate="%{y:.2f}%", row=2, col=1)
+    style_chart(chart, 520, hovermode="x unified")
+    chart.update_xaxes(hoverformat="%B %Y")
+    chart.update_annotations(font={"size": 14, "color": BLACK}, x=0, xanchor="left")
+    chart.update_layout(showlegend=False)
+    return chart
